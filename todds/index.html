@@ -101,14 +101,11 @@ p+p{margin-top:14px}
 .gap-foot{padding:12px 22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
 
 /* what you told us */
-.told{display:grid;grid-template-columns:1fr;gap:48px;margin-top:44px}
 .photo{border-radius:14px;overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:cover}
+.photo.duo{display:flex;justify-content:center;background:#FEF4ED;padding:18px 0 0}
+.photo.duo img{width:56%;height:auto;object-fit:contain;margin:0 -5%}
 .photo-cap{font-size:13px;color:var(--mute);margin-top:10px}
-.quotes{border-top:1px solid var(--line)}
-.q{padding:24px 0;border-bottom:1px solid var(--line)}
-.q blockquote{font-family:"Cal Sans",sans-serif;font-weight:500;font-size:clamp(21px,2.3vw,26px);line-height:1.28;letter-spacing:-.005em}
-.q cite{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:10px}
 
 /* backwards */
 .turn{display:grid;grid-template-columns:1fr;gap:40px;align-items:start;margin-top:10px}
@@ -126,11 +123,135 @@ p+p{margin-top:14px}
 .incl b{display:block;font-size:17px}
 .incl span{display:block;font-size:15.5px;color:#3A4354;margin-top:3px}
 
+
+/* try hiding: the robots always find you */
+.hide-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.caught{font-family:"Cal Sans",sans-serif;font-weight:600;font-size:18px;color:var(--mute)}
+.caught b{color:var(--blue);font-size:26px;margin-left:6px}
+.stage{position:relative;margin-top:36px;border-radius:16px;background:linear-gradient(#EAF2FC 0,#EAF2FC 82%,#DCE4EF 82%);overflow:hidden;border:1px solid var(--line)}
+.stage-inner{position:relative;width:640px;height:340px;transform-origin:0 0}
+.stage .sp{position:absolute;bottom:34px;transition:transform .6s cubic-bezier(.3,.7,.3,1),opacity .35s ease,left .9s cubic-bezier(.3,.7,.3,1),bottom .6s cubic-bezier(.3,.7,.3,1)}
+.hd{bottom:40px;height:190px;transform-origin:50% 100%}
+.hd img{height:100%;width:auto;display:block;filter:drop-shadow(0 6px 6px rgba(16,20,31,.18))}
+#hC{left:105px}#hD{left:195px}
+.hd.bob img{animation:bob 1.6s ease-in-out infinite}
+#hD.bob img{animation-delay:.4s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.hd.sooty img{filter:grayscale(1) brightness(.6) contrast(1.25)}
+.ground{position:absolute;left:0;right:0;bottom:0;height:40px;background:#DCE4EF;z-index:2;pointer-events:none}
+.hd{z-index:1}
+.prop{opacity:0;z-index:3;pointer-events:none}
+.prop.on{opacity:1}
+#pSand{left:40px;width:330px;bottom:28px}
+#pType{left:70px;width:250px}
+#pDesk{left:46px;width:310px}
+#pAsh{left:80px;width:200px;z-index:3}
+.prop.pop{animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.85)}to{transform:scale(1)}}
+#robot{left:700px;height:240px;bottom:36px;z-index:4}
+#robot img{height:100%;width:auto}
+#robot.walk img{animation:stomp .32s ease-in-out infinite}
+@keyframes stomp{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+#robot.party img{animation:hop .5s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.laser{position:absolute;height:6px;border-radius:6px;background:linear-gradient(90deg,#fff,#7FFBE8 30%,var(--teal));box-shadow:0 0 12px 4px rgba(43,181,160,.7);transform-origin:0 50%;z-index:5;opacity:0;pointer-events:none}
+.laser.fire{animation:fire .5s ease-out}
+@keyframes fire{0%{opacity:0;clip-path:inset(0 100% 0 0)}30%{opacity:1;clip-path:inset(0 0 0 0)}80%{opacity:1}100%{opacity:0}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}
+.flash.go{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:0}20%{opacity:.9}100%{opacity:0}}
+.bubble{position:absolute;left:150px;bottom:245px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:6px 12px;font-weight:700;font-size:15px;opacity:0;transition:opacity .3s ease;z-index:6;white-space:nowrap}
+.bubble.on{opacity:1}
+.stage-cap{margin-top:18px;min-height:56px}
+.stage-cap b{display:block;font-family:"Cal Sans",sans-serif;font-weight:600;font-size:24px;line-height:1.2}
+.stage-cap span{display:block;color:#2E3646;font-size:16.5px;margin-top:4px}
+.hides{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hides button{font:inherit;font-weight:700;font-size:15.5px;padding:12px 18px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;transition:transform .15s ease}
+.hides button:hover{transform:translateY(-2px)}
+.hides button.side{background:var(--blue);border-color:var(--blue);color:#fff}
+.hides button:disabled{opacity:.45;cursor:wait;transform:none}
+
+.grave{position:absolute;left:80px;bottom:26px;width:216px;z-index:3;opacity:0;transform:translateY(60px);transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .2s ease;pointer-events:none}
+.grave.on{opacity:1;transform:none}
+.grave img{width:100%;display:block;filter:drop-shadow(0 6px 6px rgba(16,20,31,.15))}
+.grave .face{position:absolute;left:19%;right:17%;top:19%;text-align:center;color:#4B5059;text-shadow:0 1px 0 rgba(255,255,255,.55),0 -1px 0 rgba(0,0,0,.18)}
+.grave .rip{font-family:"Cal Sans",sans-serif;font-weight:600;font-size:34px;line-height:1;letter-spacing:.05em}
+.grave .who{font-weight:700;font-size:14px;margin-top:12px;line-height:1.25}
+.grave .epi{font-style:italic;font-size:12.5px;margin-top:9px;line-height:1.3}
+
+
+/* the reveal: hold to stop hiding */
+.veil{display:none}
+html.locked{overflow:hidden}
+html.locked .veil{display:block}
+.veil{position:fixed;inset:0;z-index:100}
+.veil .half{position:absolute;left:0;right:0;height:50.5%;background:var(--navy);transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.veil .vt{top:0}.veil .vb{bottom:0}
+.veil.open .vt{transform:translateY(-101%)}.veil.open .vb{transform:translateY(101%)}
+.veil-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;transition:opacity .3s ease}
+.veil.open .veil-in{opacity:0}
+.veil-in .to{font-size:17px;color:rgba(255,255,255,.7)}
+.veil-in h2{color:#fff;font-size:clamp(40px,7vw,76px);margin-top:10px;max-width:14ch}
+.holdbtn{position:relative;margin-top:44px;width:148px;height:148px;border-radius:50%;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:700;font-size:17px;line-height:1.25;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .15s ease}
+.holdbtn:active,.holdbtn.down{transform:scale(.95)}
+.holdbtn svg{position:absolute;inset:-12px;width:172px;height:172px;transform:rotate(-90deg);pointer-events:none}
+.holdbtn circle{fill:none;stroke-width:6}
+.holdbtn .trk{stroke:rgba(255,255,255,.15)}
+.holdbtn .bar{stroke:var(--teal);stroke-linecap:round}
+.veil-msg{margin-top:26px;min-height:24px;font-size:16px;color:#7FD9CB}
+.skip{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:none;border:0;color:rgba(255,255,255,.55);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.peep{position:absolute;right:-30px;bottom:-150px;width:220px;transition:transform .5s cubic-bezier(.3,1.4,.5,1);transform:translateY(40px)}
+.peep.up{transform:translateY(-36px)}
+.veil.open .peep{opacity:0}
+
+/* a tuesday, before and after */
+.tue-switch{display:flex;align-items:center;gap:14px;margin-top:30px;font-weight:700}
+.tue-switch label{cursor:pointer}
+.tue{display:grid;grid-template-columns:1fr;gap:28px;margin-top:30px}
+@media (min-width:900px){.tue{grid-template-columns:1fr 1fr}}
+.tue-col{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tue-col h3{display:flex;align-items:center;gap:12px;padding:16px 20px;background:var(--surface);border-bottom:1px solid var(--line);font-size:20px}
+.tue-col h3 img{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink)}
+.tue-col h3 small{margin-left:auto;font-family:Lato,sans-serif;font-weight:700;font-size:15px;color:var(--mute)}
+.tue-col ul{list-style:none}
+.tue-col li{display:flex;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line);font-size:16px;transition:background .4s ease}
+.tue-col li:last-child{border-bottom:0}
+.tue-col li em{font-style:normal;font-weight:700;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
+.tue.with li{background:#F1FBF9}
+.tue.with li em{color:#17806F}
+.tue-total{margin-top:28px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.tue-total b{font-family:"Cal Sans",sans-serif;font-weight:600;font-size:clamp(40px,6vw,64px);line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.tue-total span{font-size:18px;color:#2E3646;max-width:44ch}
+.tue-total span b.saved{font-family:Lato,sans-serif;font-size:18px;font-weight:700;color:#17806F;white-space:nowrap}
+
+
+/* what you told us: a chat thread */
+.chat{max-width:880px;margin:48px auto 0;display:flex;flex-direction:column;gap:22px}
+.msg{display:flex;align-items:flex-end;gap:14px;max-width:78%}
+.msg img{width:54px;height:54px;border-radius:50%;border:2px solid var(--ink);flex:none;background:#fff}
+.msg>div{display:flex;flex-direction:column}
+.msg span{font-size:13px;color:var(--mute);margin-top:6px;padding:0 6px}
+.bub{position:relative;font-family:"Cal Sans",sans-serif;font-weight:500;font-size:clamp(19px,2.1vw,24px);line-height:1.3;padding:18px 22px;border-radius:22px;background:#fff;border:2px solid var(--ink);color:var(--ink)}
+.msg.d .bub{border-bottom-left-radius:6px}
+.msg.c{align-self:flex-end;flex-direction:row-reverse}
+.msg.c span{text-align:right}
+.msg.c .bub{background:var(--blue);border-color:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.chat.js .msg{opacity:0;transform:translateY(14px) scale(.97);transition:opacity .45s ease,transform .45s cubic-bezier(.3,1.3,.5,1)}
+.chat.js .msg.in{opacity:1;transform:none}
+@media (max-width:600px){.msg{max-width:90%}.msg img{width:40px;height:40px}.bub{padding:14px 16px}}
+
 /* the goal: things we'll get into, in no set order */
-.topics{margin-top:44px;font-family:"Cal Sans",sans-serif;font-weight:500;font-size:clamp(22px,2.8vw,32px);line-height:1.5;color:var(--mute);max-width:30ch}
-.topics span{color:var(--ink)}
-.topics i{font-style:normal;color:var(--teal);padding:0 .3em}
-.topics-note{margin-top:28px;font-size:16.5px;color:#2E3646;max-width:58ch}
+.goal-grid{display:grid;grid-template-columns:1fr;gap:44px}
+@media (min-width:900px){.goal-grid{grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}}
+.topics-note{margin-top:22px;font-size:16.5px;color:#2E3646;max-width:58ch;padding-left:14px;border-left:3px solid var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:14px 12px}
+.chip{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:10px 18px;font-family:"Cal Sans",sans-serif;font-weight:500;font-size:17px;line-height:1.2;color:var(--ink);box-shadow:0 3px 0 var(--ink);transform:rotate(var(--r));transition:transform .25s ease,background .2s ease,color .2s ease,opacity .25s ease,box-shadow .2s ease,border-color .2s ease}
+.chips.picking .chip{opacity:.35}
+.chips .chip.on{opacity:1;background:var(--blue);border-color:var(--blue-d);color:#fff;box-shadow:0 3px 0 var(--blue-d);transform:rotate(0) scale(1.06)}
+.pick{margin-top:28px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:14px 22px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;transition:transform .15s ease}
+.pick:hover{transform:translateY(-2px)}.pick:disabled{opacity:.6;cursor:default;transform:none}
+.pick-cap{margin-top:14px;min-height:26px;font-size:16.5px;color:#2E3646}
+.pick-cap b{color:var(--ink)}
 .corner{display:grid;grid-template-columns:1fr;gap:48px;margin-top:44px;align-items:start}
 
 /* the ad set (price) */
@@ -162,7 +283,6 @@ footer{padding:30px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
 
 @media (min-width:900px){
   .hero-grid{grid-template-columns:1.05fr 1fr;gap:64px}
-  .told{grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
   .photo{position:sticky;top:30px}
   .turn{grid-template-columns:1fr 1fr;gap:72px}
   .corner{grid-template-columns:1.1fr .9fr;gap:64px}
@@ -183,6 +303,18 @@ footer{padding:30px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
 </style>
 </head>
 <body>
+<script>try{if(!sessionStorage.getItem('todds-out'))document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
+<div class="veil" id="veil">
+  <div class="half vt"></div><div class="half vb"></div>
+  <div class="veil-in">
+    <p class="to">Dan, Courtney.</p>
+    <h2>Time to stop hiding.</h2>
+    <button class="holdbtn" id="holdBtn" type="button" aria-describedby="veilMsg"><svg viewBox="0 0 172 172" aria-hidden="true"><circle class="trk" cx="86" cy="86" r="80"/><circle class="bar" id="holdBar" cx="86" cy="86" r="80" stroke-dasharray="502.7" stroke-dashoffset="502.7"/></svg>Hold to<br>come out</button>
+    <p class="veil-msg" id="veilMsg" aria-live="polite"></p>
+    <img class="peep" id="peep" src="img/robot.png" alt="">
+    <button class="skip" id="skipBtn" type="button">Skip</button>
+  </div>
+</div>
 
 <header class="top">
   <img src="img/impactful-marketing-logo.png" alt="Impactful Marketing" width="900" height="207">
@@ -225,17 +357,50 @@ footer{padding:30px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
   <div class="wrap">
     <p class="kick">What you told us</p>
     <h2>You've seen it coming, and you'd rather move now.</h2>
-    <div class="told">
+    <div class="chat" id="chat">
+      <div class="msg d"><img src="img/head-dan.png" alt=""><div><p class="bub">I'd rather we try and adapt now ... sooner rather than later before everyone is trying to replace us with AI.</p><span>Dan</span></div></div>
+      <div class="msg c"><img src="img/head-courtney.png" alt=""><div><p class="bub">All we hear is, AI's amazing, Claude's amazing, and it makes you feel more threatened.</p><span>Courtney</span></div></div>
+      <div class="msg d"><img src="img/head-dan.png" alt=""><div><p class="bub">I want someone to hold us like Nick used to and give us the confidence and the direction.</p><span>Dan</span></div></div>
+      <div class="msg c"><img src="img/head-courtney.png" alt=""><div><p class="bub">I think we're finally a bit, like, ready for it.</p><span>Courtney</span></div></div>
+      <div class="msg d"><img src="img/head-dan.png" alt=""><div><p class="bub">I think I've been looking at it backwards ... by learning to do AI more, that will help us keep clients.</p><span>Dan</span></div></div>
+      <div class="msg c"><img src="img/head-courtney.png" alt=""><div><p class="bub">We're ready to learn now.</p><span>Courtney</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="hide">
+  <div class="wrap">
+    <div class="hide-head">
       <div>
-        <div class="photo"><img src="img/dan-courtney-desk-1024x683.jpg" alt="Dan and Courtney at their desk" width="1024" height="683" loading="lazy"></div>
-        <p class="photo-cap">Ten years of Meta ads, and a 26-month average client relationship.</p>
+        <p class="kick">Try hiding</p>
+        <h2>Go on then. Hide from it.</h2>
+        <p class="lede">You've been hiding from AI for a while. Pick a spot and see how it goes.</p>
       </div>
-      <div class="quotes">
-        <div class="q"><blockquote>"I'd rather we try and adapt now ... sooner rather than later before everyone is trying to replace us with AI."</blockquote><cite>Dan</cite></div>
-        <div class="q"><blockquote>"All we hear is, AI's amazing, Claude's amazing, and it makes you feel more threatened."</blockquote><cite>Courtney</cite></div>
-        <div class="q"><blockquote>"I want someone to hold us like Nick used to and give us the confidence and the direction."</blockquote><cite>Dan</cite></div>
-        <div class="q"><blockquote>"I think I've been looking at it backwards ... by learning to do AI more, that will help us keep clients."</blockquote><cite>Dan</cite></div>
+      <p class="caught" aria-live="polite">Times caught<b id="caught">0</b></p>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="stage-inner" id="stageIn">
+        <img class="sp prop" id="pAsh" src="img/ash.png" alt="">
+        <div class="sp hd" id="hC"><img src="img/fig-courtney.png" alt=""></div>
+        <div class="sp hd" id="hD"><img src="img/fig-dan.png" alt=""></div>
+        <img class="sp prop" id="pSand" src="img/sand.png" alt="">
+        <img class="sp prop" id="pType" src="img/typewriter.png" alt="">
+        <img class="sp prop" id="pDesk" src="img/desk.png" alt="">
+        <div class="ground"></div>
+        <div class="grave" id="grave"><img src="img/grave.png" alt=""><div class="face"><p class="rip">R.I.P.</p><p class="who">Dan &amp; Courtney</p><p class="epi" id="epi"></p></div></div>
+        <div class="bubble" id="bubble">Nobody mention Claude...</div>
+        <div class="sp" id="robot"><img src="img/robot.png" alt=""></div>
+        <div class="laser" id="laser"></div>
+        <div class="flash" id="flash"></div>
       </div>
+    </div>
+    <div class="stage-cap" id="stageCap" aria-live="polite"><b>Dan and Courtney, minding their own business.</b><span>Pick somewhere to hide.</span></div>
+    <div class="hides" id="hides">
+      <button type="button" data-hide="sand">Bury our heads in the sand</button>
+      <button type="button" data-hide="type">Stick with the typewriter</button>
+      <button type="button" data-hide="hope">Hope clients don't notice</button>
+      <button type="button" data-hide="desk">Hide under the desk</button>
+      <button type="button" class="side" data-hide="side">Or get the robots on our side</button>
     </div>
   </div>
 </section>
@@ -257,6 +422,21 @@ footer{padding:30px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
   </div>
 </section>
 
+<section class="band soft" id="tuesday">
+  <div class="wrap">
+    <p class="kick">Your week, before and after</p>
+    <h2>Same week. Days back.</h2>
+    <p class="lede">Flip the switch to see the same jobs with Claude doing the donkey work.</p>
+    <div class="tue-switch"><span class="tg"><input type="checkbox" id="tTue"><span></span></span><label for="tTue" id="tueLbl">Without Claude</label></div>
+    <div class="tue" id="tue">
+      <div class="tue-col"><h3><img src="img/head-dan.png" alt="">Dan's week<small id="dSum"></small></h3><ul id="dList"></ul></div>
+      <div class="tue-col"><h3><img src="img/head-courtney.png" alt="">Courtney's week<small id="cSum"></small></h3><ul id="cList"></ul></div>
+    </div>
+    <div class="tue-total" aria-live="polite"><b id="tueBack">0 hrs</b><span id="tueLine">on these jobs between you, every week.</span></div>
+    <p class="small" style="margin-top:14px">Illustrative, not measured. We'll find your real numbers once you're set up.</p>
+  </div>
+</section>
+
 <section class="band" id="plan">
   <div class="wrap">
     <p class="kick">What you get</p>
@@ -265,24 +445,30 @@ footer{padding:30px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
     <div class="corner">
       <ul class="incl">
         <li><b>A weekly call</b><span>Non-negotiable for the first 90 days. You commit to what gets done this week, and next week we go through what did and didn't.</span></li>
-        <li><b>WhatsApp, within reason</b><span>A group with both of us. Ads gone sideways, a client pushing back, a proposal you want a second pair of eyes on.</span></li>
+        <li><b>WhatsApp, within reason</b><span>A group with both of us for the AI questions as they come up. Which tool to use for what, why it's doing that, whether you should be doing this at all, and how to price the new things you can now offer.</span></li>
         <li><b>Hands-on help</b><span>Ad leads the training, because he's the patient one. Fish is on hand for the deep end. Everything's done on your real clients, so it sticks.</span></li>
         <li><b>Your own hub</b><span>Where you started, what you're working on, and everything you've built, in one place and updated after every call.</span></li>
       </ul>
       <div>
-        <div class="photo"><img src="img/courtney-booth-main-1024x684.jpg" alt="Courtney at the Impactful Marketing stand" width="1024" height="684" loading="lazy"></div>
+        <div class="photo"><img src="img/dan-courtney-toon.jpg" alt="Dan and Courtney at the computer together" width="900" height="900" loading="lazy"></div>
       </div>
     </div>
   </div>
 </section>
 
 <section class="band soft" id="goal">
-  <div class="wrap">
-    <p class="kick">The goal</p>
-    <h2>You using AI properly, so you get even better.</h2>
-    <p class="lede">There's no fixed syllabus. Each week we pick whatever will make the biggest difference next, based on your clients and what's going on in the business. Along the way, we'll get into things like:</p>
-    <p class="topics"><span>Claude set up for how you work</span><i>/</i> <span>a memory for every client</span><i>/</i> <span>calls recorded and actioned</span><i>/</i> <span>Meta campaigns built with Claude</span><i>/</i> <span>better creative, faster</span><i>/</i> <span>reporting clients love</span><i>/</i> <span>your prices</span><i>/</i> <span>the "I could just use Claude" conversation</span><i>/</i> <span>selling your expertise</span><i>/</i> <span>things you could build for your clients</span></p>
-    <p class="topics-note">At 90 days we look back at how far you've come and decide what's next together.</p>
+  <div class="wrap goal-grid">
+    <div>
+      <p class="kick">The goal</p>
+      <h2>You using AI properly, so you get even better.</h2>
+      <p class="lede">There's no fixed syllabus. Each week we pick whatever will make the biggest difference next, based on your clients and what's going on in the business. Along the way, we'll get into things like these.</p>
+      <p class="topics-note">At 90 days we look back at how far you've come and decide what's next together.</p>
+    </div>
+    <div class="table-of">
+      <div class="chips" id="chips"><span class="chip" style="--r:-2deg">Claude set up for how you work</span><span class="chip" style="--r:1.5deg">A memory for every client</span><span class="chip" style="--r:-1deg">Calls recorded and actioned</span><span class="chip" style="--r:2deg">Meta campaigns built with Claude</span><span class="chip" style="--r:-1.5deg">Better creative, faster</span><span class="chip" style="--r:1deg">Reporting clients love</span><span class="chip" style="--r:-2.5deg">Your prices</span><span class="chip" style="--r:1.5deg">The "I could just use Claude" conversation</span><span class="chip" style="--r:-1deg">Selling your expertise</span><span class="chip" style="--r:2deg">Things you could build for your clients</span></div>
+      <button class="pick" id="pickBtn" type="button">What might this week look like?</button>
+      <p class="pick-cap" id="pickCap" aria-live="polite"></p>
+    </div>
   </div>
 </section>
 
@@ -330,13 +516,172 @@ footer{padding:30px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
       <p class="lede">Learning this is hard. Watching clients leave for Claude is harder. Send me a WhatsApp and we'll pick a day for the first session.</p>
       <div class="btns"><a class="btn solid" href="https://wa.me/447792406678?text=Hi%20Ad%2C%20we%27ve%20read%20the%20proposal%20and%20we%27re%20ready%20to%20get%20cracking." target="_blank" rel="noopener">Send Ad a WhatsApp</a><a class="btn" style="border-color:#fff;color:#fff" href="#price">Back to the price</a></div>
     </div>
-    <div class="photo"><img src="img/dan-speaking-event-1024x683.jpg" alt="Dan speaking at an event" width="1024" height="683" loading="lazy"></div>
+    <div class="photo duo"><img src="img/dan-full.png" alt="Dan" width="600" height="900" loading="lazy"><img src="img/courtney-full.png" alt="Courtney" width="600" height="900" loading="lazy"></div>
   </div>
 </section>
 
-<footer><div class="wrap">Prepared for Impactful Marketing by Test Tube Marketing, December 2026. Photographs: Impactful Marketing.</div></footer>
+<footer><div class="wrap">Prepared for Impactful Marketing by Test Tube Marketing, December 2026.</div></footer>
 
 <script>
+(function(){
+  // try hiding: every hiding spot ends the same way
+  var st=document.getElementById('stage'),inn=document.getElementById('stageIn');
+  function fit(){var k=st.clientWidth/640;inn.style.transform='scale('+k+')';st.style.height=(340*k)+'px';}
+  fit();window.addEventListener('resize',fit);
+  var $=function(id){return document.getElementById(id)};
+  var hC=$('hC'),hD=$('hD'),robot=$('robot'),laser=$('laser'),flash=$('flash'),bubble=$('bubble'),cap=$('stageCap');
+  var props={sand:$('pSand'),type:$('pType'),desk:$('pDesk')},ash=$('pAsh'),grave=$('grave'),epi=$('epi');
+  var btns=[].slice.call(document.querySelectorAll('#hides button'));
+  var n=0,busy=false;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var T=reduce?0:1;
+  var lines={
+    sand:["Found you.","Heads in the sand don't stop your clients finding Claude.","Buried their heads in the sand"],
+    type:["Found you.","The typewriter was lovely. So was the fax machine.","Stuck with the typewriter"],
+    hope:["Found you.","They noticed. They always notice.","Hoped clients wouldn't notice"],
+    desk:["Found you.","Under the desk is the first place they look.","Hid under the desk"]
+  };
+  function say(b,s){cap.innerHTML='<b>'+b+'</b><span>'+s+'</span>';}
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms*T)});}
+  function heads(tr,x){[hC,hD].forEach(function(h,i){h.style.transform=tr||'none';h.style.left=(x!=null?x+i*90:(i?195:105))+'px';h.style.bottom='';});}
+  function reset(){
+    Object.keys(props).forEach(function(k){props[k].classList.remove('on')});
+    ash.classList.remove('on');grave.classList.remove('on');bubble.classList.remove('on');
+    [hC,hD].forEach(function(h){h.classList.remove('sooty','bob');h.style.opacity=1;h.style.bottom='';h.style.zIndex='';});
+    heads();robot.style.left='700px';robot.classList.remove('walk','party');
+  }
+  function zap(tx,ty){
+    // gun tip sits about 4% across and 19% down the robot
+    var rx=parseFloat(robot.style.left)+10,ry=340-36-240+46;
+    var dx=tx-rx,dy=ty-ry,len=Math.sqrt(dx*dx+dy*dy),ang=Math.atan2(dy,dx)*180/Math.PI;
+    laser.style.left=rx+'px';laser.style.top=ry+'px';laser.style.width=len+'px';laser.style.transform='rotate('+ang+'deg)';
+    laser.classList.remove('fire');void laser.offsetWidth;laser.classList.add('fire');
+    flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');
+  }
+  async function hide(k){
+    busy=true;btns.forEach(function(b){b.disabled=true});reset();
+    if(k==='side'){
+      say("Right then.","Let's try it the other way round.");
+      robot.classList.add('walk');robot.style.left='250px';await wait(950);robot.classList.remove('walk');
+      // they come and stand either side of the robot
+      hC.style.left='150px';hD.style.left='468px';hC.style.zIndex=5;hD.style.zIndex=5;
+      [hC,hD].forEach(function(h){h.classList.add('bob')});
+      await wait(650);robot.classList.add('party');
+      say("Much better.","Same robots, working for you now. That's the whole idea.");
+      busy=false;btns.forEach(function(b){b.disabled=false});return;
+    }
+    // hide
+    if(k==='hope'){[hC,hD].forEach(function(h){h.classList.add('bob')});bubble.classList.add('on');say("Shh.","Nobody mention Claude and it'll all be fine.");}
+    else{props[k].classList.add('on','pop');heads(k==='sand'?'translateY(-200px) rotate(180deg)':k==='desk'?'scale(.55)':'translateY(-45px)');say("Hiding...","They'll never think to look here.");}
+    await wait(1100);
+    // the robot arrives
+    robot.classList.add('walk');robot.style.left='420px';await wait(950);robot.classList.remove('walk');
+    await wait(250);
+    zap(190,{hope:200,sand:120,type:95,desk:290}[k]);
+    await wait(180);
+    Object.keys(props).forEach(function(p){props[p].classList.remove('on')});bubble.classList.remove('on');
+    [hC,hD].forEach(function(h){h.style.opacity=0;h.classList.remove('bob')});
+    ash.classList.add('on','pop');
+    await wait(700);
+    // the smoke clears and there's a headstone
+    epi.textContent=lines[k][2];ash.classList.remove('on');grave.classList.add('on');
+    n++;$('caught').textContent=n;say(lines[k][0],lines[k][1]);
+    await wait(500);
+    robot.classList.add('walk');robot.style.left='700px';await wait(900);robot.classList.remove('walk');
+    busy=false;btns.forEach(function(b){b.disabled=false});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){if(!busy)hide(b.getAttribute('data-hide'))})});
+})();
+(function(){
+  // the reveal: hold the button for two seconds to come out of hiding
+  var root=document.documentElement,veil=document.getElementById('veil');
+  if(!root.classList.contains('locked'))return;
+  var btn=document.getElementById('holdBtn'),bar=document.getElementById('holdBar'),msg=document.getElementById('veilMsg'),peep=document.getElementById('peep');
+  var C=502.7,HOLD=2000,p=0,holding=false,last=0,raf=0,done=false;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(function(){peep.classList.add('up')},900);
+  function draw(){bar.style.strokeDashoffset=C*(1-p);}
+  function tick(t){
+    var dt=last?t-last:16;last=t;
+    p+= (holding?1:-1.6)*dt/HOLD; p=Math.max(0,Math.min(1,p)); draw();
+    if(p>=1){open();return;}
+    if(holding||p>0)raf=requestAnimationFrame(tick);else{raf=0;last=0;}
+  }
+  function start(e){if(done)return;if(e)e.preventDefault();holding=true;btn.classList.add('down');msg.textContent='';if(!raf){last=0;raf=requestAnimationFrame(tick);}}
+  function stop(){if(!holding||done)return;holding=false;btn.classList.remove('down');if(p>0.05)msg.textContent='Bit nervous? Hold it down.';}
+  function open(){
+    done=true;holding=false;try{sessionStorage.setItem('todds-out','1')}catch(e){}
+    msg.textContent='There you are.';veil.classList.add('open');
+    setTimeout(function(){root.classList.remove('locked');veil.remove();},reduce?0:950);
+  }
+  btn.addEventListener('pointerdown',start);
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){btn.addEventListener(ev,stop)});
+  btn.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e);});
+  btn.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter')stop();});
+  btn.addEventListener('contextmenu',function(e){e.preventDefault()});
+  document.getElementById('skipBtn').addEventListener('click',open);
+  btn.focus({preventScroll:true});
+})();
+(function(){
+  // a tuesday, before and after (illustrative minutes)
+  var D=[["Building campaigns and duplicating ad sets",480,"Claude builds them to your structure, you check them",60],
+         ["Ad images, re-explaining the brand every half hour",360,"Images at scale from each client's memory",60],
+         ["Replying to clients who've pasted in Claude's opinion",180,"Replying with what you know Claude gets wrong",45],
+         ["Pulling numbers for client updates",240,"The live dashboards have already done it",15]];
+  var Cc=[["Typing up notes from client calls",360,"Notes and actions written for you after every call",30],
+         ["Ad copy in chats that have forgotten the brand",300,"Copy drafted from each client's memory, you edit it",60],
+         ["Weekly report spreadsheets",300,"Live dashboards update themselves",15],
+         ["Setting up campaigns by hand",360,"Claude builds them, you check them",60]];
+  var t=document.getElementById('tTue'),wrap=document.getElementById('tue');
+  function fm(m){if(m<60)return m+' min';var h=Math.floor(m/60),r=m%60;return h+' hr'+(h>1?'s':'')+(r?' '+r+' min':'');}
+  function fill(id,sum,rows,w){
+    var ul=document.getElementById(id),tot=0;ul.innerHTML='';
+    rows.forEach(function(r){var m=w?r[3]:r[1];tot+=m;var li=document.createElement('li');li.innerHTML='<span>'+(w?r[2]:r[0])+'</span><em>'+fm(m)+'</em>';ul.appendChild(li);});
+    document.getElementById(sum).textContent=fm(tot);return tot;
+  }
+  var full=0;D.concat(Cc).forEach(function(r){full+=r[1]-r[3]});
+  var shown=0;
+  function count(to){
+    var from=shown,t0=null,el=document.getElementById('tueBack');
+    function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/700);shown=from+(to-from)*k;el.textContent=k<1?Math.round(shown/60)+' hrs':fm(to);if(k<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  }
+  var before=0;D.concat(Cc).forEach(function(r){before+=r[1]});
+  function draw(){var w=t.checked;wrap.classList.toggle('with',w);fill('dList','dSum',D,w);fill('cList','cSum',Cc,w);
+    document.getElementById('tueLbl').textContent=w?'With Claude':'Without Claude';
+    document.getElementById('tueLine').innerHTML=w?'on the same jobs with Claude, every week <b class="saved">('+Math.round(full/60)+' hrs saved)</b>':'on these jobs between you, every week.';
+    count(w?before-full:before);}
+  t.addEventListener('change',draw);draw();
+})();
+(function(){
+  // the chat: messages arrive one after another as it scrolls in
+  var chat=document.getElementById('chat');if(!chat||!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  chat.classList.add('js');var ms=[].slice.call(chat.querySelectorAll('.msg'));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();
+    ms.forEach(function(m,i){setTimeout(function(){m.classList.add('in')},i*550)});}})},{threshold:.15});
+  io.observe(chat);
+})();
+(function(){
+  // the goal: no fixed syllabus, so let them spin up a possible week
+  var box=document.getElementById('chips'),btn=document.getElementById('pickBtn'),cap=document.getElementById('pickCap');
+  if(!box)return;
+  var chips=[].slice.call(box.querySelectorAll('.chip')),last=[];
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clear(){chips.forEach(function(c){c.classList.remove('on')});}
+  function two(){var a,b;do{a=Math.floor(Math.random()*chips.length);b=Math.floor(Math.random()*chips.length);}while(a===b||last.indexOf(a)>-1&&last.indexOf(b)>-1);return [a,b];}
+  btn.addEventListener('click',function(){
+    btn.disabled=true;cap.textContent='';box.classList.add('picking');
+    var steps=reduce?0:12,i=0;
+    (function spin(){
+      clear();
+      if(i<steps){chips[Math.floor(Math.random()*chips.length)].classList.add('on');i++;setTimeout(spin,60+i*12);return;}
+      var p=two();last=p;p.forEach(function(k){chips[k].classList.add('on')});
+      cap.innerHTML='This week, maybe: <b>'+chips[p[0]].textContent+'</b> and <b>'+chips[p[1]].textContent.toLowerCase()+'</b>. Next week, whatever matters most then.';
+      btn.textContent='Try another week';btn.disabled=false;
+    })();
+  });
+})();
 (function(){
   // the gap: two switches, four states
   var tC=document.getElementById('tC'),tY=document.getElementById('tY');
